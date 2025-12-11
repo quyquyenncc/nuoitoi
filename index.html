@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuôi Tôi - Dự Án Thiện Nguyện (Parody)</title>
+    <meta name="description" content="Website parody hài hước về việc gọi vốn để nuôi bản thân.">
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #ee5253;
+            --secondary: #48dbfb;
+            --text: #2d3436;
+            --bg: #f7f1e3;
+            --white: #ffffff;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, #ff9ff3, #feca57);
+            padding: 100px 0;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+        }
+
+        header h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        /* --- STATS --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* --- ABOUT --- */
+        .about-content {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        /* --- PACKAGES (PRICING) --- */
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .package-card.popular {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text);
+            margin: 20px 0;
+        }
+
+        .features {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .features li {
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 5px;
+        }
+
+        .features i {
+            color: var(--primary);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* --- TRANSPARENCY --- */
+        .transparency-box {
+            background: #ffeaa7;
+            padding: 20px;
+            border-left: 5px solid #fdcb6e;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #2d3436;
+            color: #b2bec3;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover { color: black; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .package-card.popular { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🍜 Nuôi Tôi</h1>
+            <p>Dự án thiện nguyện giúp tôi có trà sữa uống mỗi ngày</p>
+            <button class="btn" onclick="openModal()">Nuôi Tôi Ngay 💝</button>
+        </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>1</h3>
+                <p>Người được nuôi</p>
+            </div>
+            <div class="stat-item">
+                <h3>0</h3>
+                <p>Nhà hảo tâm</p>
+            </div>
+            <div class="stat-item">
+                <h3>196 Tỷ</h3>
+                <p>Mục tiêu (VND)</p>
+            </div>
+            <div class="stat-item">
+                <h3>∞</h3>
+                <p>Độ mặt dày</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <h2>Tại Sao Phải Nuôi Tôi?</h2>
+            <div class="about-content">
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    Xin chào các <strong>Mạnh Thường Quân</strong>! Tôi là một người trẻ đầy tham vọng nhưng lại lười làm. 
+                    Mỗi ngày, tôi phải đối mặt với áp lực nặng nề từ việc chọn phim trên Netflix và quyết định xem trưa nay ăn gì.
+                </p>
+                <p>
+                    Thay vì nỗ lực làm việc, tôi chọn cách gọi vốn cộng đồng. 
+                    Với phương châm <em>"Của ít lòng nhiều, tiền nhiều càng tốt"</em>, sự đóng góp của bạn sẽ trực tiếp đi vào dạ dày của tôi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="donate">
+        <div class="container">
+            <h2>Các Gói Tài Trợ</h2>
+            <div class="package-grid">
+                
+                <!-- Basic -->
+                <div class="package-card">
+                    <h3>Gói "Qua Ngày"</h3>
+                    <div class="price">50.000đ</div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> 1 Ly trà sữa full topping</li>
+                        <li><i class="fas fa-check"></i> 1 Bánh mì trứng</li>
+                        <li><i class="fas fa-times" style="color:#ccc"></i> Không Netflix</li>
+                        <li><i class="fas fa-times" style="color:#ccc"></i> Không Video Call</li>
+                    </ul>
+                    <button class="btn" onclick="openModal()">Chọn Gói Này</button>
+                </div>
+
+                <!-- Standard -->
+                <div class="package-card popular">
+                    <div class="badge">HOT</div>
+                    <h3>Gói "Sang Chảnh"</h3>
+                    <div class="price">1.450.000đ</div>
+                    <p style="font-size: 0.9rem; color: #777;">/ Năm</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Cơm văn phòng (365 bữa)</li>
+                        <li><i class="fas fa-check"></i> Netflix Premium 4K</li>
+                        <li><i class="fas fa-check"></i> Cafe mỗi sáng</li>
+                        <li><i class="fas fa-check"></i> Được tôi cảm ơn thầm</li>
+                    </ul>
+                    <button class="btn" onclick="openModal()">Nuôi Ngay</button>
+                </div>
+
+                <!-- VIP -->
+                <div class="package-card">
+                    <h3>Gói "Sugar Daddy/Mommy"</h3>
+                    <div class="price">5.000.000đ</div>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Tất cả quyền lợi gói trên</li>
+                        <li><i class="fas fa-check"></i> Du lịch 1 chuyến/năm</li>
+                        <li><i class="fas fa-check"></i> Video Call đòi tiền</li>
+                        <li><i class="fas fa-check"></i> Tên bạn trên Website (size nhỏ)</li>
+                    </ul>
+                    <button class="btn" onclick="openModal()">Chọn Gói Này</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Transparency -->
+    <section id="transparency">
+        <div class="container">
+            <h2>Báo Cáo Tài Chính</h2>
+            <div class="about-content" style="text-align: left;">
+                <h3>📊 Minh bạch thu chi</h3>
+                <p>Chúng tôi cam kết minh bạch 100% (sau khi đã tiêu hết tiền).</p>
+                <div class="transparency-box">
+                    <strong>⚠️ THÔNG BÁO QUAN TRỌNG:</strong> <br>
+                    Hiện tại chức năng sao kê đang bị "lỗi kỹ thuật" hoặc do tôi "quên mật khẩu ngân hàng". 
+                    Tài khoản tạm thời đóng băng trong 15 ngày để tôi đi du lịch suy nghĩ về cuộc đời.
+                    Vui lòng quay lại sau!
+                </div>
+                <br>
+                <ul>
+                    <li><strong>Chi phí trà sữa:</strong> 40%</li>
+                    <li><strong>Chi phí Shopping:</strong> 30%</li>
+                    <li><strong>Chi phí "Không tên":</strong> 30%</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3>Nuôi Tôi - Project Meme</h3>
+            <p>Website này được tạo ra với mục đích giải trí và châm biếm (Parody).</p>
+            <p>Vui lòng <strong>KHÔNG</strong> chuyển tiền thật dưới mọi hình thức!</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">&copy; 2025 Nuôi Tôi Foundation.</p>
+        </div>
+    </footer>
+
+    <!-- Fake Modal -->
+    <div id="donateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <i class="fas fa-piggy-bank" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h3>Cảm ơn bạn đã quan tâm!</h3>
+            <p>Nhưng đây chỉ là website demo thôi 😅</p>
+            <p style="margin-top: 15px; color: #666;">
+                Bạn hãy giữ tiền đó để tự mua trà sữa cho mình nhé!
+            </p>
+            <br>
+            <button class="btn" onclick="closeModal()" style="background: #ccc; color: #333;">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        // Javascript đơn giản để xử lý Modal
+        const modal = document.getElementById("donateModal");
+
+        function openModal() {
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Đóng modal khi click bên ngoài
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
+
